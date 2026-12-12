@@ -1,9 +1,11 @@
 from flask import Flask, request, jsonify
 from pymongo import MongoClient
+from flask_cors import CORS
 import os
 import requests
 
 app = Flask(__name__)
+CORS(app)
 
 # Connect to MongoDB (Order Database)
 mongo_uri = os.getenv('MONGO_URI', 'mongodb://order-db-service:27017/orders_db')
